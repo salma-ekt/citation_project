@@ -1,0 +1,327 @@
+
+.hero {
+    text-align: center;
+    padding: 4rem 0 3rem;
+}
+
+.hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.hero h1 em { color: var(--gold); font-style: italic; }
+
+.hero p {
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat { text-align: center; }
+.stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+.stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.search-wrap { position: relative; flex: 1; max-width: 360px; }
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+#searchInput {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.7rem 1rem 0.7rem 2.8rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#searchInput:focus { border-color: var(--gold); }
+#searchInput::placeholder { color: var(--text-muted); }
+
+/* grid */
+.citations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+/* citations carte */
+.citation-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    animation: cardIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+.citation-card:nth-child(1) { animation-delay: 0.05s; }
+.citation-card:nth-child(2) { animation-delay: 0.10s; }
+.citation-card:nth-child(3) { animation-delay: 0.15s; }
+.citation-card:nth-child(4) { animation-delay: 0.20s; }
+.citation-card:nth-child(5) { animation-delay: 0.25s; }
+.citation-card:nth-child(6) { animation-delay: 0.30s; }
+
+@keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.citation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.citation-card:hover {
+    background: var(--surface-hover);
+    border-color: rgba(201,168,76,0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.5);
+}
+
+.citation-card:hover::before { opacity: 1; }
+
+.quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 0.5;
+    color: var(--gold);
+    opacity: 0.3;
+    user-select: none;
+}
+
+.citation-texte {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--text);
+    font-style: italic;
+    flex: 1;
+}
+
+.citation-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.citation-auteur {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+}
+
+.citation-date { font-size: 0.75rem; color: var(--text-muted); }
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.fav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    padding: 0.3rem;
+    border-radius: 6px;
+}
+
+.fav-btn:hover, .fav-btn.active { color: var(--gold); transform: scale(1.2); }
+
+.empty-state { grid-column: 1/-1; text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; }
+.empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--text); margin-bottom: 0.5rem; }
+
+.show-wrapper { max-width: 720px; margin: 0 auto; padding: 2rem 0; animation: fadeUp 0.5s ease; }
+
+.show-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.show-card::after {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: var(--gold);
+    opacity: 0.03;
+    position: absolute;
+    bottom: -5rem; right: 1rem;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.show-texte {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.show-texte::before {
+    content: '"';
+    color: var(--gold);
+    font-size: 3rem;
+    line-height: 0;
+    vertical-align: -0.5rem;
+    margin-right: 0.2rem;
+}
+
+.show-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.show-auteur { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); }
+.show-meta { font-size: 0.8rem; color: var(--text-muted); }
+
+.show-actions { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+
+.share-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+}
+
+.share-box h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 1rem; }
+
+.share-text {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: all;
+}
+
+.share-text:hover { border-color: var(--gold); }
+.copy-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+/* page form new / edit */
+.form-wrapper { max-width: 640px; margin: 0 auto; animation: fadeUp 0.5s ease; }
+
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+}
+
+.form-submit-row { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+
+.preview-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.preview-box strong { color: var(--gold); font-style: normal; font-size: 0.85rem; }
+
+/* anim */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover { color: var(--gold); }

@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier — Lumières{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/citation.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="form-wrapper">
+    <a href="{{ path('app_citation_show', {'id': citation.id}) }}" class="back-link">← Retour à la citation</a>
+
+    <div class="page-header" style="margin-bottom:2rem">
+        <div>
+            <h1 class="page-title">Modifier la <em>citation</em></h1>
+            <p style="color:var(--text-muted);margin-top:0.5rem">Apportez vos modifications ci-dessous.</p>
+        </div>
+    </div>
+
+    <div class="preview-box">
+        <strong>Citation actuelle</strong><br>
+        "{{ citation.texte }}" — {{ citation.auteur }}
+    </div>
+
+    <div class="form-card">
+        {% include 'citation/_form.html.twig' %}
+        <div class="form-submit-row">
+            <button type="submit" form="citation_form" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_citation_show', {'id': citation.id}) }}" class="btn btn-outline">Annuler</a>
+            {{ include('citation/_delete_form.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

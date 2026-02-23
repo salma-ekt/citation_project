@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle citation — Lumières{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/citation.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="form-wrapper">
+    <a href="{{ path('app_citation_index') }}" class="back-link">← Retour</a>
+
+    <div class="page-header" style="margin-bottom:2rem">
+        <div>
+            <h1 class="page-title">Nouvelle <em>citation</em></h1>
+            <p style="color:var(--text-muted);margin-top:0.5rem">Ajoutez une pensée à la collection.</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+        {% include 'citation/_form.html.twig' %}
+        <div class="form-submit-row">
+            <button type="submit" form="citation_form" class="btn btn-primary">Publier la citation</button>
+            <a href="{{ path('app_citation_index') }}" class="btn btn-outline">Annuler</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

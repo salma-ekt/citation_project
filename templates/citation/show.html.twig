@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ citation.auteur }} — Lumières{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/citation.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="show-wrapper">
+    <a href="{{ path('app_citation_index') }}" class="back-link">← Retour aux citations</a>
+
+    <div class="show-card">
+        <p class="show-texte">{{ citation.texte }}</p>
+        <div class="show-footer">
+            <div>
+                <div class="show-auteur">— {{ citation.auteur }}</div>
+                <div class="show-meta">Ajoutée le {{ citation.createdAt|date('d/m/Y à H:i') }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="show-actions">
+        <a href="{{ path('app_citation_index') }}" class="btn btn-outline">← Toutes les citations</a>
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_citation_edit', {'id': citation.id}) }}" class="btn btn-primary">Modifier</a>
+            {{ include('citation/_delete_form.html.twig') }}
+        {% endif %}
+    </div>
+
+    <div class="share-box">
+        <h3>✦ Partager cette citation</h3>
+        <div class="share-text" id="shareText" onclick="copyQuote(this)">
+            "{{ citation.texte }}" — {{ citation.auteur }}
+        </div>
+        <p class="copy-hint" id="copyHint">Cliquez pour copier</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function copyQuote(el) {
+    navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        const hint = document.getElementById('copyHint');
+        hint.textContent = '✓ Copié dans le presse-papier !';
+        setTimeout(() => hint.textContent = 'Cliquez pour copier', 2000);
+    });
+}
+</script>
+{% endblock %}

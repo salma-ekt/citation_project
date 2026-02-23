@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Citations — Lumières{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/citation.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="hero">
+    <p class="hero-eyebrow">✦ Collection de citations</p>
+    <h1>Des mots qui<br><em>illuminent</em> l'esprit</h1>
+    <p>Une sélection de pensées profondes et inspirantes pour nourrir votre réflexion.</p>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('app_citation_new') }}" class="btn btn-primary">+ Ajouter une citation</a>
+    {% endif %}
+</div>
+
+{% if citations|length > 0 %}
+<div class="stats-bar">
+    <div class="stat">
+        <div class="stat-value">{{ citations|length }}</div>
+        <div class="stat-label">Citations</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value">{{ auteursUniques }}</div>
+        <div class="stat-label">Auteurs</div>
+    </div>
+    <div class="stat">
+        <div class="stat-value" id="favCount">0</div>
+        <div class="stat-label">Favoris</div>
+    </div>
+</div>
+{% endif %}
+
+<div class="toolbar">
+    <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Rechercher une citation ou un auteur…">
+    </div>
+</div>
+
+<div class="citations-grid" id="citationsGrid">
+    {% for citation in citations %}
+        <div class="citation-card" data-texte="{{ citation.texte|lower }}" data-auteur="{{ citation.auteur|lower }}">
+            <div class="quote-mark">"</div>
+            <p class="citation-texte">{{ citation.texte }}</p>
+            <div class="citation-meta">
+                <span class="citation-auteur">— {{ citation.auteur }}</span>
+                <span class="citation-date">{{ citation.createdAt|date('d/m/Y') }}</span>
+            </div>
+            <div class="card-actions">
+                <div style="display:flex;gap:0.5rem;align-items:center;">
+                    <a href="{{ path('app_citation_show', {'id': citation.id}) }}" class="btn btn-outline btn-sm">Voir</a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_citation_edit', {'id': citation.id}) }}" class="btn btn-outline btn-sm">Modifier</a>
+                    {% endif %}
+                </div>
+                <button class="fav-btn" data-id="{{ citation.id }}" title="Ajouter aux favoris">♡</button>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📜</div>
+            <h3>Aucune citation pour le moment</h3>
+            <p>{{ is_granted('ROLE_ADMIN') ? 'Commencez par en ajouter une !' : 'Revenez bientôt.' }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+const FAV_KEY = 'lumieres_favs';
+const getFavs = () => JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+const saveFavs = f => localStorage.setItem(FAV_KEY, JSON.stringify(f));
+
+function updateFavUI() {
+    const favs = getFavs();
+    const counter = document.getElementById('favCount');
+    if (counter) counter.textContent = favs.length;
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+        const active = favs.includes(btn.dataset.id);
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? '♥' : '♡';
+    });
+}
+
+document.querySelectorAll('.fav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        let favs = getFavs();
+        favs.includes(btn.dataset.id)
+            ? favs = favs.filter(f => f !== btn.dataset.id)
+            : favs.push(btn.dataset.id);
+        saveFavs(favs);
+        updateFavUI();
+    });
+});
+
+updateFavUI();
+
+document.getElementById('searchInput').addEventListener('input', function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll('.citation-card').forEach(card => {
+        card.style.display =
+            card.dataset.texte.includes(q) || card.dataset.auteur.includes(q) ? '' : 'none';
+    });
+});
+</script>
+{% endblock %}

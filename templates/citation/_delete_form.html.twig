@@ -1,0 +1,6 @@
+<form method="post" action="{{ path('app_citation_delete', {'id': citation.id}) }}"
+      style="display:inline;"
+      onsubmit="return confirm('Supprimer cette citation définitivement ?')">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ citation.id) }}">
+    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+</form>

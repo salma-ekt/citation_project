@@ -1,0 +1,19 @@
+{{ form_start(form, {'attr': {'id': 'citation_form', 'novalidate': 'novalidate'}}) }}
+
+<div class="form-group">
+    {{ form_label(form.texte, 'Texte de la citation') }}
+    {{ form_widget(form.texte, {'attr': {'placeholder': 'Entrez la citation complète…', 'rows': 5}}) }}
+    <div class="form-errors">{{ form_errors(form.texte) }}</div>
+</div>
+
+<div class="form-group">
+    {{ form_label(form.auteur, 'Auteur') }}
+    {{ form_widget(form.auteur, {'attr': {'placeholder': 'Ex: Albert Einstein'}}) }}
+    <div class="form-errors">{{ form_errors(form.auteur) }}</div>
+</div>
+
+<div style="display:none">
+    {{ form_widget(form.createdAt) }}
+</div>
+
+{{ form_end(form) }}
